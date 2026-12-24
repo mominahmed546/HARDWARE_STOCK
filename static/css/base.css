@@ -447,6 +447,32 @@ a {
     font-size: 0.82rem;
 }
 
+/* Summary card strip shared by the purchase and invoice payment pages.
+   Four cards on desktop, two on tablets, one per row on phones. */
+.payment-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.payment-summary .card {
+    margin-bottom: 0;
+    padding: 1rem 1.15rem;
+}
+
+@media (max-width: 900px) {
+    .payment-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .payment-summary {
+        grid-template-columns: 1fr;
+    }
+}
+
 /* ---- List pages ---- */
 
 .list-header {
@@ -501,7 +527,8 @@ a {
     background: var(--surface);
     border-radius: var(--radius);
     box-shadow: var(--shadow);
-    overflow: hidden;
+    overflow-x: auto;
+    overflow-y: hidden;
 }
 
 .data-table {

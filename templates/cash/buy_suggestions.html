@@ -19,6 +19,9 @@
     @media (max-width: 900px) {
         .report-summary-grid.suggest-grid { grid-template-columns: 1fr 1fr; }
     }
+    @media (max-width: 480px) {
+        .report-summary-grid.suggest-grid { grid-template-columns: 1fr; }
+    }
 </style>
 {% endblock %}
 
@@ -78,6 +81,7 @@
         <p class="text-muted" style="margin:0 0 0.75rem;">
             Cash in drawer = Opening cash + Cash received (invoices) − Cash paid (purchases)
         </p>
+        <div class="table-wrap">
         <table class="data-table">
             <tbody>
                 <tr>
@@ -98,6 +102,7 @@
                 </tr>
             </tbody>
         </table>
+        </div>
     </div>
 
     <div class="report-toolbar" style="display:flex; gap:0.75rem; flex-wrap:wrap;">

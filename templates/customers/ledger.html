@@ -15,6 +15,7 @@
         <a href="{{ url_for('customers.list_customers') }}" class="btn btn-secondary btn-sm">Back to Customers</a>
     </div>
 
+    <div class="table-wrap">
     <table class="data-table">
         <thead>
             <tr>
@@ -43,5 +44,6 @@
             {% endfor %}
         </tbody>
     </table>
+    </div>
 </div>
 {% endblock %}

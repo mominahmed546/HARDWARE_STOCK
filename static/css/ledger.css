@@ -244,3 +244,22 @@
         grid-template-columns: 1fr 1fr;
     }
 }
+
+@media (max-width: 480px) {
+    .ledger-meta {
+        grid-template-columns: 1fr;
+        padding: 1rem;
+    }
+
+    .ledger-letterhead {
+        padding: 1.25rem 1rem 1rem;
+    }
+
+    .ledger-actions {
+        padding: 1rem 1rem 0;
+    }
+
+    .closing-strip {
+        padding: 0 1rem 1.25rem;
+    }
+}

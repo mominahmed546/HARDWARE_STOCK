@@ -368,3 +368,33 @@
         grid-column: span 1;
     }
 }
+
+/* Invoice line-items table: keeps its desktop layout and scrolls sideways
+   on phones, mirroring the quotation items table. */
+.invoice-items-wrap {
+    overflow-x: hidden;
+}
+
+.invoice-items-wrap input,
+.invoice-items-wrap select,
+.invoice-items-wrap textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 0.45rem 0.55rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--text);
+    box-sizing: border-box;
+}
+
+@media (max-width: 900px) {
+    .invoice-items-wrap {
+        overflow-x: auto;
+    }
+
+    .invoice-items-wrap table {
+        table-layout: auto;
+        min-width: 640px;
+    }
+}

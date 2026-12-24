@@ -13,6 +13,7 @@
         <p><strong>Total Amount:</strong> Rs {{ "{:,.2f}".format(purchase.TotalAmount|default(0)) }}</p>
 
         <h3>Purchase Items</h3>
+        <div class="table-wrap">
         <table class="data-table">
             <thead>
                 <tr>
@@ -33,6 +34,7 @@
                 {% endfor %}
             </tbody>
         </table>
+        </div>
 
         <form method="POST" class="form" style="margin-top: 1.5rem;" data-validate novalidate>
             <h3>Purchase Info</h3>

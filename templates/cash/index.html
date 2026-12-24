@@ -10,7 +10,7 @@
 {% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/reports.css') }}?v=cash-dark-2">
 <style>
-    .cash-tabs { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+    .cash-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
     .cash-tabs a {
         padding: 0.55rem 1.1rem;
         border-radius: 999px;
@@ -67,6 +67,9 @@
     }
     @media (max-width: 900px) {
         .report-summary-grid.cash-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+        .report-summary-grid.cash-grid { grid-template-columns: 1fr; }
     }
 </style>
 {% endblock %}
@@ -216,6 +219,7 @@
         <div class="panel-header">
             <h2>Receipts on {{ period_label }}</h2>
         </div>
+        <div class="table-wrap">
         <table class="data-table">
             <thead>
                 <tr>
@@ -249,12 +253,14 @@
                 </tr>
             </tfoot>
         </table>
+        </div>
     </div>
     {% else %}
     <div class="panel">
         <div class="panel-header">
             <h2>Daily cash / bank — {{ period_label }}</h2>
         </div>
+        <div class="table-wrap">
         <table class="data-table">
             <thead>
                 <tr>
@@ -297,6 +303,7 @@
                 </tr>
             </tfoot>
         </table>
+        </div>
     </div>
     {% endif %}
 </div>

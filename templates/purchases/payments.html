@@ -11,7 +11,7 @@
 {% set fd = form_data or {} %}
 {% set status = purchase.PaymentStatus or 'Unpaid' %}
 <div class="container">
-    <div class="payment-summary" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-bottom:1rem;">
+    <div class="payment-summary">
         <div class="card">
             <div style="font-size:.8rem;color:var(--text-muted);text-transform:uppercase;font-weight:600;">Purchase Total</div>
             <div style="font-size:1.2rem;font-weight:700;">Rs {{ "{:,.2f}".format(purchase.TotalAmount|default(0)) }}</div>
@@ -68,6 +68,7 @@
     </div>
     <div class="card" style="margin-top:1rem;">
         <h3>Payment history</h3>
+        <div class="table-wrap">
         <table class="data-table">
             <thead>
                 <tr>
@@ -96,6 +97,7 @@
                 {% endfor %}
             </tbody>
         </table>
+        </div>
     </div>
 </div>
 {% endblock %}

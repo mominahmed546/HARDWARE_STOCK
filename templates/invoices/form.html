@@ -55,6 +55,7 @@
             {{ field_error(errors, 'quantity[]') }}
             {{ field_error(errors, 'rate[]') }}
 
+            <div class="table-wrap invoice-items-wrap">
             <table class="data-table" id="invoice-items-table">
                 <thead>
                     <tr>
@@ -107,6 +108,7 @@
                     {% endfor %}
                 </tbody>
             </table>
+            </div>
 
             <div class="form-actions" style="justify-content: space-between;">
                 <button type="button" class="btn btn-secondary" id="add-invoice-item">+ Add Item</button>
