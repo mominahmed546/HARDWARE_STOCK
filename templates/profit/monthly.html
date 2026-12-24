@@ -244,7 +244,7 @@
     </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
 <script>
     const labels   = {{ monthly_rows | map(attribute='month_name') | list | tojson }};
     const revenue  = {{ monthly_rows | map(attribute='revenue')    | list | tojson }};
