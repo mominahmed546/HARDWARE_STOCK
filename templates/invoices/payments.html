@@ -9,6 +9,7 @@
 
 {% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/forms.css') }}?v=responsive-2">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/responsive_tables.css') }}?v=3">
 <style>
     .payment-summary {
         display: grid;
@@ -234,7 +235,7 @@
             {% endif %}
         </div>
 
-        <div class="table-wrap">
+        <div class="table-wrap stack-mobile">
             <table class="data-table">
                 <thead>
                     <tr>
@@ -248,11 +249,11 @@
                 <tbody>
                     {% for payment in payments %}
                     <tr>
-                        <td>{{ payment.PaymentDate|date_dmy }}</td>
-                        <td>Rs {{ "{:,.2f}".format(payment.Amount|default(0)) }}</td>
-                        <td>{{ payment.PaymentMethod or 'Cash' }}</td>
-                        <td>{{ payment.Notes or '—' }}</td>
-                        <td>
+                        <td data-label="Date">{{ payment.PaymentDate|date_dmy }}</td>
+                        <td data-label="Amount">Rs {{ "{:,.2f}".format(payment.Amount|default(0)) }}</td>
+                        <td data-label="Received in">{{ payment.PaymentMethod or 'Cash' }}</td>
+                        <td data-label="Notes">{{ payment.Notes or '—' }}</td>
+                        <td data-label="Actions">
                             <form method="POST" action="{{ url_for('invoices.remove_invoice_payment', id=invoice.InvoiceID, payment_id=payment.PaymentID) }}" style="display:inline;">
                                 <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Remove this payment? Profit for this invoice will be reduced.')">Remove</button>
                             </form>

@@ -3,6 +3,7 @@
 
 {% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/items_list.css') }}?v=responsive-1">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/responsive_tables.css') }}?v=3">
 {% endblock %}
 
 {% block title %}Items - Hardware Stock Management{% endblock %}
@@ -51,7 +52,7 @@
         </div>
     </div>
 
-    <div class="table-wrap">
+    <div class="table-wrap stack-mobile">
     <table class="data-table items-table">
         <thead>
             <tr>
@@ -69,15 +70,15 @@
         <tbody>
             {% for item in items %}
             <tr>
-                <td>{{ item.ItemNo or item.ItemID }}</td>
-                <td>{{ item.ItemName }}</td>
-                <td>{{ item.Brand or '—' }}</td>
-                <td>{{ item.CategoryName or 'N/A' }}</td>
-                <td>{{ item.SupplierName or '—' }}</td>
-                <td>{{ item.PurchaseRate }}</td>
-                <td>{{ item.SaleRate }}</td>
-                <td>{{ item.Qty }}</td>
-                <td>
+                <td data-label="ID">{{ item.ItemNo or item.ItemID }}</td>
+                <td data-label="Item Name">{{ item.ItemName }}</td>
+                <td data-label="Brand">{{ item.Brand or '—' }}</td>
+                <td data-label="Category">{{ item.CategoryName or 'N/A' }}</td>
+                <td data-label="Supplier">{{ item.SupplierName or '—' }}</td>
+                <td data-label="Purchase Rate">{{ item.PurchaseRate }}</td>
+                <td data-label="Sale Rate">{{ item.SaleRate }}</td>
+                <td data-label="Qty">{{ item.Qty }}</td>
+                <td data-label="Actions">
                     <a href="{{ url_for('items.edit_item', id=item.ItemID) }}" class="btn btn-sm btn-info">Edit</a>
                     <form method="POST" action="{{ url_for('items.delete_item', id=item.ItemID) }}" style="display:inline;">
                         <input type="hidden" name="search" value="{{ search or '' }}">

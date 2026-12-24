@@ -3,6 +3,7 @@
 
 {% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/items_list.css') }}?v=responsive-1">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/responsive_tables.css') }}?v=3">
 {% endblock %}
 
 {% block title %}Invoices - Hardware Stock Management{% endblock %}
@@ -35,7 +36,7 @@
         </div>
     </div>
 
-    <div class="table-wrap invoices-table-wrap">
+    <div class="table-wrap invoices-table-wrap stack-mobile">
     <table class="data-table invoices-table items-table">
         <thead>
             <tr>
@@ -54,18 +55,18 @@
             {% for invoice in invoices %}
             {% set status = invoice.PaymentStatus or 'Unpaid' %}
             <tr>
-                <td>{{ invoice.InvoiceID }}</td>
-                <td>{{ invoice.InvoiceDate|date_dmy }}</td>
-                <td>{{ invoice.CustomerName }}</td>
-                <td>
+                <td data-label="ID">{{ invoice.InvoiceID }}</td>
+                <td data-label="Date">{{ invoice.InvoiceDate|date_dmy }}</td>
+                <td data-label="Customer">{{ invoice.CustomerName }}</td>
+                <td data-label="Total Amount">
                     Rs {{ "{:,.2f}".format(invoice.TotalAmount|default(0)) }}
                     <div class="paid-due-sub">Prev Rs {{ "{:,.2f}".format(invoice.PreviousBalance|default(0)) }}</div>
                 </td>
-                <td>
+                <td data-label="Paid / Due">
                     Rs {{ "{:,.2f}".format(invoice.PaidAmount|default(0)) }}
                     <div class="paid-due-sub">Due Rs {{ "{:,.2f}".format(invoice.RemainingAmount|default(0)) }}</div>
                 </td>
-                <td>
+                <td data-label="Returns">
                     {% if (invoice.ReturnCount or 0) > 0 %}
                     {{ invoice.ReturnCount }} return(s)
                     <div class="paid-due-sub">Rs {{ "{:,.2f}".format(invoice.ReturnTotal|default(0)) }}</div>
@@ -73,14 +74,14 @@
                     —
                     {% endif %}
                 </td>
-                <td>Rs {{ "{:,.2f}".format(invoice.Profit|default(0)) }}</td>
-                <td class="invoice-status-col">
+                <td data-label="Profit">Rs {{ "{:,.2f}".format(invoice.Profit|default(0)) }}</td>
+                <td data-label="Status" class="invoice-status-col">
                     <span class="pay-status {{ status|lower }}"
                           title="{{ status }} — Rs {{ "{:,.2f}".format(invoice.PaidAmount|default(0)) }} of Rs {{ "{:,.2f}".format(invoice.TotalAmount|default(0)) }} received">
                         {{ invoice.PaidPercent|default(0) }}% paid
                     </span>
                 </td>
-                <td class="invoice-actions-cell">
+                <td data-label="Actions" class="invoice-actions-cell">
                     <div class="invoice-actions">
                         <div class="invoice-actions-row">
                             <a href="{{ url_for('invoices.edit_invoice', id=invoice.InvoiceID) }}" class="btn btn-sm btn-info">Edit</a>

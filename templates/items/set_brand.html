@@ -8,6 +8,7 @@
 
 {% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/items_list.css') }}?v=responsive-1">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/responsive_tables.css') }}?v=3">
 <style>
     .brand-set-toolbar {
         display: flex;
@@ -106,7 +107,7 @@
                    placeholder="e.g. Dorma, Hafele, Ozone">
         </div>
 
-        <div class="table-wrap">
+        <div class="table-wrap stack-mobile">
             <table class="data-table items-table">
                 <thead>
                     <tr>
@@ -122,14 +123,14 @@
                 <tbody>
                     {% for item in items %}
                     <tr>
-                        <td class="brand-check-col">
+                        <td data-label="Select" class="brand-check-col">
                             <input type="checkbox" name="item_ids" value="{{ item.ItemID }}" class="item-check"
                                    {% if item.ItemID in selected_ids %}checked{% endif %}>
                         </td>
-                        <td>{{ item.ItemNo or item.ItemID }}</td>
-                        <td>{{ item.ItemName }}</td>
-                        <td class="brand-current">{{ item.Brand or '—' }}</td>
-                        <td>{{ item.CategoryName or 'N/A' }}</td>
+                        <td data-label="ID">{{ item.ItemNo or item.ItemID }}</td>
+                        <td data-label="Item Name">{{ item.ItemName }}</td>
+                        <td data-label="Current Brand" class="brand-current">{{ item.Brand or '—' }}</td>
+                        <td data-label="Category">{{ item.CategoryName or 'N/A' }}</td>
                     </tr>
                     {% else %}
                     <tr>

@@ -8,6 +8,7 @@
 
 {% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/items_list.css') }}?v=responsive-1">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/responsive_tables.css') }}?v=3">
 <style>
     .dup-group { margin-bottom: 1.75rem; }
     .dup-group:last-child { margin-bottom: 0; }
@@ -52,7 +53,7 @@
             </div>
             <form method="POST" action="{{ url_for('items.merge_duplicate_items') }}">
                 <input type="hidden" name="item_ids" value="{{ group.rows|map(attribute='ItemID')|join(',') }}">
-                <div class="table-wrap">
+                <div class="table-wrap stack-mobile">
                     <table class="data-table items-table">
                         <thead>
                             <tr>
@@ -67,15 +68,15 @@
                         <tbody>
                             {% for row in group.rows %}
                             <tr>
-                                <td class="dup-keep-col">
+                                <td data-label="Keep" class="dup-keep-col">
                                     <input type="radio" name="keep_id" value="{{ row.ItemID }}"
                                            {% if row.ItemID == group.suggested_keep_id %}checked{% endif %} required>
                                 </td>
-                                <td>{{ row.CategoryName or 'N/A' }}</td>
-                                <td>{{ row.PurchaseRate }}</td>
-                                <td>{{ row.SaleRate }}</td>
-                                <td>{{ row.Qty }}</td>
-                                <td class="dup-usage">
+                                <td data-label="Category">{{ row.CategoryName or 'N/A' }}</td>
+                                <td data-label="Purchase Rate">{{ row.PurchaseRate }}</td>
+                                <td data-label="Sale Rate">{{ row.SaleRate }}</td>
+                                <td data-label="Qty">{{ row.Qty }}</td>
+                                <td data-label="Used in" class="dup-usage">
                                     {{ row.PurchaseLines }} purchase, {{ row.InvoiceLines }} invoice,
                                     {{ row.QuotationLines }} quotation line(s)
                                 </td>

@@ -3,6 +3,7 @@
 
 {% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/items_list.css') }}?v=responsive-1">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/responsive_tables.css') }}?v=3">
 {% endblock %}
 
 {% block title %}Customers - Hardware Stock Management{% endblock %}
@@ -20,7 +21,7 @@
         <a href="{{ url_for('customers.create_customer') }}" class="btn btn-success">+ New Customer</a>
     </div>
 
-    <div class="table-wrap">
+    <div class="table-wrap stack-mobile">
     <table class="data-table items-table">
         <thead>
             <tr>
@@ -34,11 +35,11 @@
         <tbody>
             {% for customer in customers %}
             <tr>
-                <td>{{ customer.CustomerID }}</td>
-                <td>{{ customer.CustomerName }}</td>
-                <td>{{ customer.ContactNo or 'N/A' }}</td>
-                <td>Rs {{ "{:,.2f}".format(customer.PreviousBalance|default(0)) }}</td>
-                <td>
+                <td data-label="ID">{{ customer.CustomerID }}</td>
+                <td data-label="Customer Name">{{ customer.CustomerName }}</td>
+                <td data-label="Contact No">{{ customer.ContactNo or 'N/A' }}</td>
+                <td data-label="Previous Balance">Rs {{ "{:,.2f}".format(customer.PreviousBalance|default(0)) }}</td>
+                <td data-label="Actions">
                     <a href="{{ url_for('customers.customer_ledger', id=customer.CustomerID) }}" class="btn btn-sm btn-secondary">Ledger</a>
                     <a href="{{ url_for('customers.edit_customer', id=customer.CustomerID) }}" class="btn btn-sm btn-info">Edit</a>
                     <form method="POST" action="{{ url_for('customers.delete_customer', id=customer.CustomerID) }}" style="display:inline;">

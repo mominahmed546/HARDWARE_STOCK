@@ -3,6 +3,10 @@
 {% block title %}Customer Ledger - Hardware Stock Management{% endblock %}
 {% block page_title %}Customer Ledger{% endblock %}
 
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/responsive_tables.css') }}?v=3">
+{% endblock %}
+
 {% block content %}
 <div class="container">
     <div class="card" style="margin-bottom: 1rem;">
@@ -15,7 +19,7 @@
         <a href="{{ url_for('customers.list_customers') }}" class="btn btn-secondary btn-sm">Back to Customers</a>
     </div>
 
-    <div class="table-wrap">
+    <div class="table-wrap stack-mobile">
     <table class="data-table">
         <thead>
             <tr>
@@ -29,11 +33,11 @@
         <tbody>
             {% for invoice in invoices %}
             <tr>
-                <td>{{ invoice.InvoiceID }}</td>
-                <td>{{ invoice.InvoiceDate|date_dmy }}</td>
-                <td>Rs {{ "{:,.2f}".format(invoice.TotalAmount|default(0)) }}</td>
-                <td>{{ invoice.PaymentStatus or 'Unpaid' }}</td>
-                <td>
+                <td data-label="Invoice ID">{{ invoice.InvoiceID }}</td>
+                <td data-label="Date">{{ invoice.InvoiceDate|date_dmy }}</td>
+                <td data-label="Amount">Rs {{ "{:,.2f}".format(invoice.TotalAmount|default(0)) }}</td>
+                <td data-label="Payment Status">{{ invoice.PaymentStatus or 'Unpaid' }}</td>
+                <td data-label="Action">
                     <a href="{{ url_for('invoices.invoice_pdf', id=invoice.InvoiceID) }}" class="btn btn-sm btn-info" target="_blank" rel="noopener noreferrer">PDF</a>
                 </td>
             </tr>
