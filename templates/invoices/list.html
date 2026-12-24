@@ -3,7 +3,7 @@
 
 {% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/items_list.css') }}?v=responsive-1">
-<link rel="stylesheet" href="{{ url_for('static', filename='css/responsive_tables.css') }}?v=3">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/responsive_tables.css') }}?v=4">
 {% endblock %}
 
 {% block title %}Invoices - Hardware Stock Management{% endblock %}
@@ -36,7 +36,7 @@
         </div>
     </div>
 
-    <div class="table-wrap invoices-table-wrap stack-mobile">
+    <div class="table-wrap invoices-table-wrap stack-mobile collapsible">
     <table class="data-table invoices-table items-table">
         <thead>
             <tr>
@@ -127,4 +127,37 @@
     </div>
     {{ pager(pagination, 'invoices.list_invoices', {'search': search, 'month': selected_month, 'year': selected_year}) }}
 </div>
+
+<script>
+    (function () {
+        var wrap = document.querySelector('.table-wrap.collapsible');
+        if (!wrap) return;
+
+        var extraLabels = ['Date', 'Paid / Due', 'Returns', 'Profit', 'Actions'];
+
+        wrap.querySelectorAll('tbody tr').forEach(function (row) {
+            var cells = row.querySelectorAll('td[data-label]');
+            if (!cells.length) return;
+
+            cells.forEach(function (cell) {
+                if (extraLabels.indexOf(cell.getAttribute('data-label')) !== -1) {
+                    cell.classList.add('cell-extra');
+                }
+            });
+
+            var firstCell = row.querySelector('td[data-label="ID"]') || row.firstElementChild;
+            var button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'row-details-toggle';
+            button.textContent = 'Details';
+            button.setAttribute('aria-expanded', 'false');
+            button.addEventListener('click', function () {
+                var open = row.classList.toggle('row-open');
+                button.textContent = open ? 'Hide details' : 'Details';
+                button.setAttribute('aria-expanded', open ? 'true' : 'false');
+            });
+            firstCell.insertBefore(button, firstCell.firstChild);
+        });
+    })();
+</script>
 {% endblock %}

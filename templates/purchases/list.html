@@ -5,7 +5,7 @@
 {% block page_title %}Purchases{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/responsive_tables.css') }}?v=3">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/responsive_tables.css') }}?v=4">
 {% endblock %}
 
 {% block content %}
@@ -59,7 +59,7 @@
         </div>
     </div>
 
-    <div class="table-wrap stack-mobile">
+    <div class="table-wrap stack-mobile collapsible">
     <table class="data-table">
         <thead>
             <tr>
@@ -102,4 +102,37 @@
     </div>
     {{ pager(pagination, 'purchases.list_purchases', {'search': search}) }}
 </div>
+
+<script>
+    (function () {
+        var wrap = document.querySelector('.table-wrap.collapsible');
+        if (!wrap) return;
+
+        var extraLabels = ['First Purchase', 'Last Purchase', 'Purchases', 'Item Lines', 'Total Qty', 'Actions'];
+
+        wrap.querySelectorAll('tbody tr').forEach(function (row) {
+            var cells = row.querySelectorAll('td[data-label]');
+            if (!cells.length) return;
+
+            cells.forEach(function (cell) {
+                if (extraLabels.indexOf(cell.getAttribute('data-label')) !== -1) {
+                    cell.classList.add('cell-extra');
+                }
+            });
+
+            var firstCell = row.querySelector('td[data-label="Supplier"]') || row.firstElementChild;
+            var button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'row-details-toggle';
+            button.textContent = 'Details';
+            button.setAttribute('aria-expanded', 'false');
+            button.addEventListener('click', function () {
+                var open = row.classList.toggle('row-open');
+                button.textContent = open ? 'Hide details' : 'Details';
+                button.setAttribute('aria-expanded', open ? 'true' : 'false');
+            });
+            firstCell.insertBefore(button, firstCell.firstChild);
+        });
+    })();
+</script>
 {% endblock %}

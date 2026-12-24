@@ -4,6 +4,11 @@
    table needing horizontal scroll. Loaded after page stylesheets on
    purpose so these rules win the cascade. */
 
+/* Row "Details" toggle: hidden on desktop, block button on phones. */
+.row-details-toggle {
+    display: none;
+}
+
 @media (max-width: 700px) {
     .table-wrap.stack-mobile {
         overflow: visible;
@@ -101,5 +106,31 @@
 
     .stack-mobile td form {
         display: block;
+    }
+
+    /* Collapsible rows: only key cells show; "Details" reveals the rest. */
+    .stack-mobile tbody td.cell-extra {
+        display: none;
+    }
+
+    .stack-mobile tbody tr.row-open td.cell-extra {
+        display: block;
+    }
+
+    .row-details-toggle {
+        display: none;
+    }
+
+    .row-details-toggle {
+        display: block;
+        width: 100%;
+        margin: 0.35rem 0 0.55rem;
+        padding: 0.5rem;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface);
+        color: var(--text);
+        font-weight: 700;
+        cursor: pointer;
     }
 }
