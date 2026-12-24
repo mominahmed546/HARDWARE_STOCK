@@ -369,8 +369,7 @@
     }
 }
 
-/* Invoice line-items table: keeps its desktop layout and scrolls sideways
-   on phones, mirroring the quotation items table. */
+/* Invoice line-items table: desktop grid, vertically stacked rows on phones. */
 .invoice-items-wrap {
     overflow-x: hidden;
 }
@@ -388,13 +387,73 @@
     box-sizing: border-box;
 }
 
-@media (max-width: 900px) {
+/* Phones: each invoice item becomes its own card with the fields stacked
+   vertically, so nothing needs a horizontal scroll. */
+@media (max-width: 700px) {
     .invoice-items-wrap {
-        overflow-x: auto;
+        overflow: visible;
+        padding: 0;
     }
 
-    .invoice-items-wrap table {
+    .invoice-items-wrap table,
+    .invoice-items-wrap tbody {
+        display: block;
+        width: 100%;
+        min-width: 0;
         table-layout: auto;
-        min-width: 640px;
+    }
+
+    .invoice-items-wrap thead {
+        display: none;
+    }
+
+    .invoice-items-wrap tr.invoice-item-row {
+        display: block;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--bg);
+        padding: 0.85rem 0.75rem 0.5rem;
+        margin-bottom: 0.85rem;
+    }
+
+    .invoice-items-wrap tr.invoice-item-row td {
+        display: block;
+        width: auto;
+        padding: 0.35rem 0;
+        border: none;
+        text-align: left;
+    }
+
+    .invoice-items-wrap td[data-label]::before {
+        content: attr(data-label);
+        display: block;
+        margin-bottom: 0.2rem;
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+    }
+
+    .invoice-items-wrap td.invoice-line-total {
+        font-size: 1rem;
+    }
+
+    .invoice-items-wrap .remove-invoice-item {
+        width: 100%;
+    }
+
+    /* Item picker fills the stacked row and its dropdown opens over the
+       page as a full-width list, not inside a clipped scroll strip. */
+    .invoice-items-wrap .item-combobox {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .invoice-items-wrap .item-combobox-panel {
+        width: auto;
+        left: 0;
+        right: 0;
+        max-width: none;
     }
 }

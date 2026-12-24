@@ -69,7 +69,7 @@
                 <tbody>
                     {% for line in lines %}
                     <tr class="invoice-item-row">
-                        <td>
+                        <td data-label="Item">
                             <div class="item-combobox">
                                 <input type="hidden" name="item_id[]" class="invoice-item-value" value="{{ line.get('item_id', '') }}">
                                 <button type="button"
@@ -90,18 +90,18 @@
                                 </div>
                             </div>
                         </td>
-                        <td>
+                        <td data-label="Quantity">
                             <input type="number" name="quantity[]" min="1" step="1"
                                    value="{{ line.get('quantity', '1') }}" required
                                    class="invoice-quantity {% if errors and errors.get('quantity[]') %}is-invalid{% endif %}">
                         </td>
-                        <td>
+                        <td data-label="Sale Rate">
                             <input type="number" name="rate[]" min="0" step="0.01"
                                    value="{{ line.get('rate', '0') }}" required
                                    class="invoice-rate {% if errors and errors.get('rate[]') %}is-invalid{% endif %}">
                         </td>
-                        <td class="invoice-line-total">Rs 0.00</td>
-                        <td>
+                        <td class="invoice-line-total" data-label="Total">Rs 0.00</td>
+                        <td data-label="Action">
                             <button type="button" class="btn btn-sm btn-danger remove-invoice-item">Remove</button>
                         </td>
                     </tr>
