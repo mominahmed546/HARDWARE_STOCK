@@ -73,7 +73,7 @@ def list_suppliers():
             SELECT SupplierID, SupplierName, ContactNo
             FROM Supplier
             {where_sql}
-            ORDER BY SupplierName ASC, SupplierID ASC
+            ORDER BY SupplierID ASC, SupplierName ASC
             LIMIT ? OFFSET ?
         """
         cursor.execute(
