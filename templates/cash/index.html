@@ -9,6 +9,7 @@
 
 {% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/reports.css') }}?v=cash-dark-2">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/responsive_tables.css') }}?v=1">
 <style>
     .cash-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
     .cash-tabs a {
@@ -219,7 +220,7 @@
         <div class="panel-header">
             <h2>Receipts on {{ period_label }}</h2>
         </div>
-        <div class="table-wrap">
+        <div class="table-wrap stack-mobile">
         <table class="data-table">
             <thead>
                 <tr>
@@ -233,11 +234,11 @@
             <tbody>
                 {% for row in receipts %}
                 <tr>
-                    <td><a href="{{ url_for('invoices.invoice_payments', id=row.InvoiceID) }}">#{{ row.InvoiceID }}</a></td>
-                    <td>{{ row.CustomerName }}</td>
-                    <td>{{ row.PaymentMethod or 'Cash' }}</td>
-                    <td>Rs {{ "{:,.2f}".format(row.Amount|default(0)) }}</td>
-                    <td>{{ row.Notes or '—' }}</td>
+                    <td data-label="Invoice"><a href="{{ url_for('invoices.invoice_payments', id=row.InvoiceID) }}">#{{ row.InvoiceID }}</a></td>
+                    <td data-label="Customer">{{ row.CustomerName }}</td>
+                    <td data-label="Method">{{ row.PaymentMethod or 'Cash' }}</td>
+                    <td data-label="Amount">Rs {{ "{:,.2f}".format(row.Amount|default(0)) }}</td>
+                    <td data-label="Notes">{{ row.Notes or '—' }}</td>
                 </tr>
                 {% else %}
                 <tr>
@@ -248,7 +249,7 @@
             <tfoot>
                 <tr>
                     <th colspan="3">Total received</th>
-                    <th>Rs {{ "{:,.2f}".format(period_total|default(0)) }}</th>
+                    <th data-label="Amount">Rs {{ "{:,.2f}".format(period_total|default(0)) }}</th>
                     <th></th>
                 </tr>
             </tfoot>
@@ -260,7 +261,7 @@
         <div class="panel-header">
             <h2>Daily cash / bank — {{ period_label }}</h2>
         </div>
-        <div class="table-wrap">
+        <div class="table-wrap stack-mobile">
         <table class="data-table">
             <thead>
                 <tr>
@@ -275,16 +276,16 @@
             <tbody>
                 {% for row in day_rows %}
                 <tr>
-                    <td>
+                    <td data-label="Date">
                         <a href="{{ url_for('cash.cash_book', view='daily', date=row.sale_date.isoformat()) }}">
                             {{ row.sale_date.strftime('%d/%m/%Y') }}
                         </a>
                     </td>
-                    <td>Rs {{ "{:,.2f}".format(row.cash_amount) }}</td>
-                    <td>Rs {{ "{:,.2f}".format(row.bank_amount) }}</td>
-                    <td>Rs {{ "{:,.2f}".format(row.total_amount) }}</td>
-                    <td class="cash-after">Rs {{ "{:,.2f}".format(row.cash_in_hand) }}</td>
-                    <td class="bank-after">Rs {{ "{:,.2f}".format(row.bank_balance) }}</td>
+                    <td data-label="Cash received">Rs {{ "{:,.2f}".format(row.cash_amount) }}</td>
+                    <td data-label="Bank received">Rs {{ "{:,.2f}".format(row.bank_amount) }}</td>
+                    <td data-label="Total received">Rs {{ "{:,.2f}".format(row.total_amount) }}</td>
+                    <td data-label="Cash in drawer after day" class="cash-after">Rs {{ "{:,.2f}".format(row.cash_in_hand) }}</td>
+                    <td data-label="Bank after day" class="bank-after">Rs {{ "{:,.2f}".format(row.bank_balance) }}</td>
                 </tr>
                 {% else %}
                 <tr>
@@ -295,11 +296,11 @@
             <tfoot>
                 <tr>
                     <th>Month total</th>
-                    <th>Rs {{ "{:,.2f}".format(period_cash|default(0)) }}</th>
-                    <th>Rs {{ "{:,.2f}".format(period_bank|default(0)) }}</th>
-                    <th>Rs {{ "{:,.2f}".format(period_total|default(0)) }}</th>
-                    <th>Rs {{ "{:,.2f}".format(cash_in_hand|default(0)) }}</th>
-                    <th>Rs {{ "{:,.2f}".format(bank_balance|default(0)) }}</th>
+                    <th data-label="Cash received">Rs {{ "{:,.2f}".format(period_cash|default(0)) }}</th>
+                    <th data-label="Bank received">Rs {{ "{:,.2f}".format(period_bank|default(0)) }}</th>
+                    <th data-label="Total received">Rs {{ "{:,.2f}".format(period_total|default(0)) }}</th>
+                    <th data-label="Cash in drawer after day">Rs {{ "{:,.2f}".format(cash_in_hand|default(0)) }}</th>
+                    <th data-label="Bank after day">Rs {{ "{:,.2f}".format(bank_balance|default(0)) }}</th>
                 </tr>
             </tfoot>
         </table>

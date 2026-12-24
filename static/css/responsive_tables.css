@@ -1,0 +1,88 @@
+/* Stacked tables on phones.
+   Add class "stack-mobile" to a .table-wrap and data-label="..." to each
+   cell; below 700px every row becomes a labelled card instead of a wide
+   table needing horizontal scroll. Loaded after page stylesheets on
+   purpose so these rules win the cascade. */
+
+@media (max-width: 700px) {
+    .table-wrap.stack-mobile {
+        overflow: visible;
+        padding: 0;
+    }
+
+    .stack-mobile table,
+    .stack-mobile tbody {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        table-layout: auto;
+    }
+
+    .stack-mobile thead {
+        display: none;
+    }
+
+    .stack-mobile tr {
+        display: block;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--bg);
+        padding: 0.85rem 0.75rem 0.5rem;
+        margin-bottom: 0.85rem;
+    }
+
+    .stack-mobile tbody td {
+        display: block;
+        width: auto;
+        padding: 0.35rem 0;
+        border: none;
+        text-align: left;
+        font-size: 0.95rem;
+        color: var(--text);
+        background: transparent;
+    }
+
+    .stack-mobile tbody td[data-label]::before,
+    .stack-mobile tfoot th[data-label]::before {
+        content: attr(data-label);
+        display: block;
+        margin-bottom: 0.2rem;
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+    }
+
+    .stack-mobile tfoot {
+        display: block;
+    }
+
+    .stack-mobile tfoot tr {
+        background: var(--surface);
+        margin-top: 0.25rem;
+    }
+
+    .stack-mobile tfoot th {
+        display: block;
+        width: auto;
+        padding: 0.35rem 0;
+        border: none;
+        text-align: left;
+        background: transparent;
+        font-size: 0.95rem;
+    }
+
+    .stack-mobile .list-actions {
+        flex-wrap: wrap;
+    }
+
+    .stack-mobile .list-actions .btn {
+        flex: 1 1 auto;
+        min-width: 6rem;
+    }
+
+    .stack-mobile td form {
+        display: block;
+    }
+}
