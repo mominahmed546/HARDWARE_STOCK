@@ -635,16 +635,15 @@ a {
 }
 
 .invoice-actions {
-    display: flex;
-    flex-direction: column;
-    gap: 0.3rem;
-    min-width: 12.5rem;
-}
-
-.invoice-actions-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 0.3rem;
+    min-width: 11rem;
+    max-width: 14rem;
+}
+
+.invoice-actions-row {
+    display: contents; /* children participate directly in the parent grid */
 }
 
 .invoice-actions .btn,
@@ -657,12 +656,16 @@ a {
 
 .invoice-actions .btn {
     white-space: nowrap;
-    padding: 0.42rem 0.7rem;
-    font-size: 0.82rem;
+    padding: 0.38rem 0.5rem;
+    font-size: 0.78rem;
     border-radius: 6px;
 }
 
-.invoice-action-wide {
+/* Full-width items span both columns */
+.invoice-action-wide,
+.data-table td .invoice-status-form,
+.data-table td .invoice-delete-form {
+    grid-column: 1 / -1;
     width: 100%;
 }
 
@@ -674,7 +677,6 @@ a {
     align-items: stretch;
     gap: 0.3rem;
     min-width: 0;
-    width: 100%;
     margin: 0;
 }
 
@@ -683,22 +685,28 @@ a {
     flex: 1 1 auto;
 }
 
-/* Settlement method above its Mark Paid button, so the pair fits the column
-   instead of hanging off the right edge. */
+/* Mark Paid: select and button sit side-by-side in one row */
 .data-table td .invoice-status-stacked {
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.3rem;
+    flex-direction: unset;
 }
 
 .invoice-status-form .pay-method-select {
     margin-right: 0;
-    padding: 0.42rem 0.4rem;
-    font-size: 0.82rem;
+    padding: 0.38rem 0.35rem;
+    font-size: 0.78rem;
     border-radius: 6px;
 }
 
-.invoice-status-stacked .pay-method-select,
-.invoice-status-stacked .btn {
+.invoice-status-stacked .pay-method-select {
     flex: 0 0 auto;
+    width: auto;
+}
+
+.invoice-status-stacked .btn {
+    flex: 1 1 auto;
     width: 100%;
 }
 
