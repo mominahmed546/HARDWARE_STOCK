@@ -84,35 +84,37 @@
                 <td data-label="Actions" class="invoice-actions-cell">
                     <div class="invoice-actions">
                         <div class="invoice-actions-row">
-                            <a href="{{ url_for('invoices.edit_invoice', id=invoice.InvoiceID) }}" class="btn btn-sm btn-info">Edit</a>
-                            <a href="{{ url_for('invoices.invoice_pdf', id=invoice.InvoiceID) }}" class="btn btn-sm btn-info" target="_blank" rel="noopener noreferrer">Download PDF</a>
+                            <a href="{{ url_for('invoices.edit_invoice', id=invoice.InvoiceID) }}" class="btn btn-sm ia-edit" title="Edit invoice">✏️ Edit</a>
+                            <a href="{{ url_for('invoices.invoice_pdf', id=invoice.InvoiceID) }}" class="btn btn-sm ia-pdf" target="_blank" rel="noopener noreferrer" title="Download PDF">⬇ PDF</a>
+                            <a href="{{ url_for('invoices.invoice_whatsapp', id=invoice.InvoiceID) }}" class="btn btn-sm ia-wa" title="Send on WhatsApp">💬 WhatsApp</a>
+                            <a href="{{ url_for('invoices.invoice_payments', id=invoice.InvoiceID) }}" class="btn btn-sm ia-pay" title="Receive payment">💰 Payment</a>
+                            <a href="{{ url_for('invoices.sales_return', id=invoice.InvoiceID) }}" class="btn btn-sm ia-return" title="Sales return">↩ Return</a>
                         </div>
-                        <a href="{{ url_for('invoices.invoice_whatsapp', id=invoice.InvoiceID) }}" class="btn btn-sm btn-whatsapp invoice-action-wide">Send PDF on WhatsApp</a>
-                        <a href="{{ url_for('invoices.invoice_payments', id=invoice.InvoiceID) }}" class="btn btn-sm btn-primary invoice-action-wide">Receive Partial Payment</a>
-                        <a href="{{ url_for('invoices.sales_return', id=invoice.InvoiceID) }}" class="btn btn-sm btn-secondary invoice-action-wide">Sales Return</a>
                         {% if status == 'Paid' %}
-                        <div class="invoice-actions-row">
+                        <div class="invoice-actions-row ia-status-row">
                             <form method="POST" action="{{ url_for('invoices.update_invoice_status', id=invoice.InvoiceID) }}" class="invoice-status-form">
                                 <input type="hidden" name="status" value="Unpaid">
-                                <button type="submit" class="btn btn-sm btn-secondary">Mark Unpaid</button>
+                                <button type="submit" class="btn btn-sm ia-unpaid">↺ Mark Unpaid</button>
                             </form>
                             <form method="POST" action="{{ url_for('invoices.delete_invoice', id=invoice.InvoiceID) }}" class="invoice-delete-form">
-                                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Delete this invoice? Stock quantities will be restored.')">Delete</button>
+                                <button type="submit" class="btn btn-sm ia-delete" onclick="return confirm('Delete this invoice? Stock quantities will be restored.')">🗑 Delete</button>
                             </form>
                         </div>
                         {% else %}
-                        <form method="POST" action="{{ url_for('invoices.update_invoice_status', id=invoice.InvoiceID) }}" class="invoice-status-form invoice-status-stacked">
-                            <input type="hidden" name="status" value="Paid">
-                            <select name="payment_method" class="pay-method-select" title="Settlement method">
-                                <option value="Cash">Cash</option>
-                                <option value="Bank">Bank</option>
-                                <option value="In-Kind">In-Kind</option>
-                            </select>
-                            <button type="submit" class="btn btn-sm btn-success">Mark Paid</button>
-                        </form>
-                        <form method="POST" action="{{ url_for('invoices.delete_invoice', id=invoice.InvoiceID) }}" class="invoice-delete-form">
-                            <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Delete this invoice? Stock quantities will be restored.')">Delete</button>
-                        </form>
+                        <div class="invoice-actions-row ia-status-row">
+                            <form method="POST" action="{{ url_for('invoices.update_invoice_status', id=invoice.InvoiceID) }}" class="invoice-status-form ia-mark-paid-form">
+                                <input type="hidden" name="status" value="Paid">
+                                <select name="payment_method" class="pay-method-select ia-method-select" title="Settlement method">
+                                    <option value="Cash">Cash</option>
+                                    <option value="Bank">Bank</option>
+                                    <option value="In-Kind">In-Kind</option>
+                                </select>
+                                <button type="submit" class="btn btn-sm ia-mark-paid">✔ Mark Paid</button>
+                            </form>
+                            <form method="POST" action="{{ url_for('invoices.delete_invoice', id=invoice.InvoiceID) }}" class="invoice-delete-form">
+                                <button type="submit" class="btn btn-sm ia-delete" onclick="return confirm('Delete this invoice? Stock quantities will be restored.')">🗑 Delete</button>
+                            </form>
+                        </div>
                         {% endif %}
                     </div>
                 </td>
