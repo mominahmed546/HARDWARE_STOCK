@@ -4,6 +4,10 @@
 {% block title %}Purchases - Hardware Stock Management{% endblock %}
 {% block page_title %}Purchases{% endblock %}
 
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/responsive_tables.css') }}?v=2">
+{% endblock %}
+
 {% block content %}
 <div class="container">
     <div class="payment-summary">
@@ -55,6 +59,7 @@
         </div>
     </div>
 
+    <div class="table-wrap stack-mobile">
     <table class="data-table">
         <thead>
             <tr>
@@ -71,14 +76,14 @@
         <tbody>
             {% for purchase in purchases %}
             <tr>
-                <td>{{ purchase.SupplierName or 'N/A' }}</td>
-                <td>{{ purchase.FirstPurchaseDate|date_dmy }}</td>
-                <td>{{ purchase.LastPurchaseDate|date_dmy }}</td>
-                <td>{{ purchase.PurchaseCount or 0 }}</td>
-                <td>{{ purchase.ItemLineCount or 0 }}</td>
-                <td>{{ purchase.TotalQty or 0 }}</td>
-                <td>Rs {{ "{:,.2f}".format(purchase.TotalAmount|default(0)) }}</td>
-                <td class="list-actions-cell">
+                <td data-label="Supplier">{{ purchase.SupplierName or 'N/A' }}</td>
+                <td data-label="First Purchase">{{ purchase.FirstPurchaseDate|date_dmy }}</td>
+                <td data-label="Last Purchase">{{ purchase.LastPurchaseDate|date_dmy }}</td>
+                <td data-label="Purchases">{{ purchase.PurchaseCount or 0 }}</td>
+                <td data-label="Item Lines">{{ purchase.ItemLineCount or 0 }}</td>
+                <td data-label="Total Qty">{{ purchase.TotalQty or 0 }}</td>
+                <td data-label="Total Amount">Rs {{ "{:,.2f}".format(purchase.TotalAmount|default(0)) }}</td>
+                <td data-label="Actions" class="list-actions-cell">
                     <div class="list-actions">
                         <a href="{{ url_for('purchases.purchase_details', supplier_id=purchase.SupplierID) }}" class="btn btn-sm btn-info">Details</a>
                         <form method="POST" action="{{ url_for('purchases.delete_supplier_purchases', supplier_id=purchase.SupplierID) }}">
@@ -94,6 +99,7 @@
             {% endfor %}
         </tbody>
     </table>
+    </div>
     {{ pager(pagination, 'purchases.list_purchases', {'search': search}) }}
 </div>
 {% endblock %}

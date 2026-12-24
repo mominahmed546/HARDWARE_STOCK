@@ -82,6 +82,15 @@
         min-width: 6rem;
     }
 
+    .stack-mobile .list-actions form {
+        flex-wrap: wrap;
+    }
+
+    .stack-mobile .list-actions form > * {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
     .stack-mobile td form {
         display: block;
     }

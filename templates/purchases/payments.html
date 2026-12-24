@@ -7,6 +7,10 @@
 <p>Purchase #{{ purchase.PurchaseID }}</p>
 {% endblock %}
 
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/responsive_tables.css') }}?v=2">
+{% endblock %}
+
 {% block content %}
 {% set fd = form_data or {} %}
 {% set status = purchase.PaymentStatus or 'Unpaid' %}
@@ -68,7 +72,7 @@
     </div>
     <div class="card" style="margin-top:1rem;">
         <h3>Payment history</h3>
-        <div class="table-wrap">
+        <div class="table-wrap stack-mobile">
         <table class="data-table">
             <thead>
                 <tr>
@@ -82,11 +86,11 @@
             <tbody>
                 {% for payment in payments %}
                 <tr>
-                    <td>{{ payment.PaymentDate|date_dmy }}</td>
-                    <td>Rs {{ "{:,.2f}".format(payment.Amount|default(0)) }}</td>
-                    <td>{{ payment.PaymentMethod or 'Cash' }}</td>
-                    <td>{{ payment.Notes or '—' }}</td>
-                    <td>
+                    <td data-label="Date">{{ payment.PaymentDate|date_dmy }}</td>
+                    <td data-label="Amount">Rs {{ "{:,.2f}".format(payment.Amount|default(0)) }}</td>
+                    <td data-label="Method">{{ payment.PaymentMethod or 'Cash' }}</td>
+                    <td data-label="Notes">{{ payment.Notes or '—' }}</td>
+                    <td data-label="Actions">
                         <form method="POST" action="{{ url_for('purchases.remove_purchase_payment', id=purchase.PurchaseID, payment_id=payment.PaymentID) }}">
                             <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Remove this payment?')">Remove</button>
                         </form>

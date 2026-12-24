@@ -4,6 +4,10 @@
 {% block title %}Edit Purchase - Hardware Stock Management{% endblock %}
 {% block page_title %}Edit Purchase #{{ purchase.PurchaseID }}{% endblock %}
 
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/responsive_tables.css') }}?v=2">
+{% endblock %}
+
 {% block content %}
 {% set fd = form_data or {} %}
 {% set first_item = items[0] if items else None %}
@@ -13,7 +17,7 @@
         <p><strong>Total Amount:</strong> Rs {{ "{:,.2f}".format(purchase.TotalAmount|default(0)) }}</p>
 
         <h3>Purchase Items</h3>
-        <div class="table-wrap">
+        <div class="table-wrap stack-mobile">
         <table class="data-table">
             <thead>
                 <tr>
@@ -26,10 +30,10 @@
             <tbody>
                 {% for item in items %}
                 <tr>
-                    <td>{{ item.Particulars or item.ItemName }}</td>
-                    <td>{{ item.Qty }}</td>
-                    <td>Rs {{ "{:,.2f}".format(item.PurchaseRate|default(0)) }}</td>
-                    <td>Rs {{ "{:,.2f}".format(item.LineTotal|default(0)) }}</td>
+                    <td data-label="Item">{{ item.Particulars or item.ItemName }}</td>
+                    <td data-label="Qty">{{ item.Qty }}</td>
+                    <td data-label="Rate">Rs {{ "{:,.2f}".format(item.PurchaseRate|default(0)) }}</td>
+                    <td data-label="Total">Rs {{ "{:,.2f}".format(item.LineTotal|default(0)) }}</td>
                 </tr>
                 {% endfor %}
             </tbody>

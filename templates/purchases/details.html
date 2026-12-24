@@ -3,6 +3,10 @@
 {% block title %}Purchase Details - Hardware Stock Management{% endblock %}
 {% block page_title %}Purchase Details{% endblock %}
 
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/responsive_tables.css') }}?v=2">
+{% endblock %}
+
 {% block content %}
 <div class="container">
     <div class="list-header">
@@ -13,7 +17,7 @@
         <a href="{{ url_for('purchases.list_purchases') }}" class="btn btn-secondary">Back to Purchases</a>
     </div>
 
-    <div class="table-wrap">
+    <div class="table-wrap stack-mobile">
     <table class="data-table">
         <thead>
             <tr>
@@ -32,19 +36,19 @@
         <tbody>
             {% for detail in details %}
             <tr>
-                <td>{{ detail.PurchaseID }}</td>
-                <td>{{ detail.PurchaseDate|date_dmy }}</td>
-                <td>{{ detail.Particulars or 'N/A' }}</td>
-                <td>{{ detail.Qty or 0 }}</td>
-                <td>Rs {{ "{:,.2f}".format(detail.PurchaseRate|default(0)) }}</td>
-                <td>Rs {{ "{:,.2f}".format(detail.LineTotal|default(0)) }}</td>
-                <td>Rs {{ "{:,.2f}".format(detail.TotalAmount|default(0)) }}</td>
-                <td>
+                <td data-label="Purchase ID">{{ detail.PurchaseID }}</td>
+                <td data-label="Date">{{ detail.PurchaseDate|date_dmy }}</td>
+                <td data-label="Item">{{ detail.Particulars or 'N/A' }}</td>
+                <td data-label="Qty">{{ detail.Qty or 0 }}</td>
+                <td data-label="Purchase Rate">Rs {{ "{:,.2f}".format(detail.PurchaseRate|default(0)) }}</td>
+                <td data-label="Line Total">Rs {{ "{:,.2f}".format(detail.LineTotal|default(0)) }}</td>
+                <td data-label="Purchase Total">Rs {{ "{:,.2f}".format(detail.TotalAmount|default(0)) }}</td>
+                <td data-label="Paid / Due">
                     Rs {{ "{:,.2f}".format(detail.PaidAmount|default(0)) }}
                     <div class="paid-due-sub">Due Rs {{ "{:,.2f}".format(detail.RemainingAmount|default(0)) }}</div>
                 </td>
-                <td><span class="pay-status {{ (detail.PaymentStatus or 'Unpaid')|lower }}">{{ detail.PaymentStatus or 'Unpaid' }}</span></td>
-                <td class="list-actions-cell">
+                <td data-label="Status"><span class="pay-status {{ (detail.PaymentStatus or 'Unpaid')|lower }}">{{ detail.PaymentStatus or 'Unpaid' }}</span></td>
+                <td data-label="Actions" class="list-actions-cell">
                     <div class="list-actions">
                         <a href="{{ url_for('purchases.edit_purchase_items', id=detail.PurchaseID) }}" class="btn btn-sm btn-info">Edit</a>
                         <a href="{{ url_for('purchases.purchase_payments', id=detail.PurchaseID) }}" class="btn btn-sm btn-primary">PAY</a>
