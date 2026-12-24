@@ -384,7 +384,7 @@ def _fetch_items_for_brand_set(search, category_id, qty_filter):
         FROM Item i
         LEFT JOIN Category c ON i.CategoryID = c.CategoryID
         {where_sql}
-        ORDER BY COALESCE(i.ItemNo, i.ItemID), i.ItemID
+        ORDER BY i.ItemNo ASC NULLS LAST, i.ItemID ASC
         """,
         tuple(params) if params else None,
     )
@@ -421,7 +421,7 @@ def _fetch_items_for_pdf(search, category_id, qty_filter):
         FROM Item i
         LEFT JOIN Category c ON i.CategoryID = c.CategoryID
         {where_sql}
-        ORDER BY COALESCE(i.ItemNo, i.ItemID), i.ItemID
+        ORDER BY i.ItemNo ASC NULLS LAST, i.ItemID ASC
         """,
         tuple(params) if params else None,
     )
@@ -697,7 +697,7 @@ def list_items():
             FROM Item i
             LEFT JOIN Category c ON i.CategoryID = c.CategoryID
             {where_sql}
-            ORDER BY COALESCE(i.ItemNo, i.ItemID), i.ItemID
+            ORDER BY i.ItemNo ASC NULLS LAST, i.ItemID ASC
             LIMIT ? OFFSET ?
         """
         item_rows = execute_query(

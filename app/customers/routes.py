@@ -112,7 +112,7 @@ def list_customers():
                 COALESCE(PreviousBalance, 0) AS PreviousBalance
             FROM Customers
             {where_sql}
-            ORDER BY CustomerName
+            ORDER BY CustomerID
             LIMIT ? OFFSET ?
         """
 
