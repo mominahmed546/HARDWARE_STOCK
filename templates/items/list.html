@@ -2,8 +2,7 @@
 {% from "macros/pagination.html" import pager %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/items_list.css') }}?v=responsive-1">
-<link rel="stylesheet" href="{{ url_for('static', filename='css/responsive_tables.css') }}?v=5">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/items_list.css') }}?v=items-cards-1">
 {% endblock %}
 
 {% block title %}Items - Hardware Stock Management{% endblock %}
@@ -52,45 +51,36 @@
         </div>
     </div>
 
-    <div class="table-wrap stack-mobile">
-    <table class="data-table items-table">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Item Name</th>
-                <th>Brand</th>
-                <th>Category</th>
-                <th>Supplier</th>
-                <th>Purchase Rate</th>
-                <th>Sale Rate</th>
-                <th>Qty</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for item in items %}
-            <tr>
-                <td data-label="ID">{{ item.ItemNo or item.ItemID }}</td>
-                <td data-label="Item Name">{{ item.ItemName }}</td>
-                <td data-label="Brand">{{ item.Brand or '—' }}</td>
-                <td data-label="Category">{{ item.CategoryName or 'N/A' }}</td>
-                <td data-label="Supplier">{{ item.SupplierName or '—' }}</td>
-                <td data-label="Purchase Rate">{{ item.PurchaseRate }}</td>
-                <td data-label="Sale Rate">{{ item.SaleRate }}</td>
-                <td data-label="Qty">{{ item.Qty }}</td>
-                <td data-label="Actions">
-                    <a href="{{ url_for('items.edit_item', id=item.ItemID) }}" class="btn btn-sm btn-info">Edit</a>
-                    <form method="POST" action="{{ url_for('items.delete_item', id=item.ItemID) }}" style="display:inline;">
-                        <input type="hidden" name="search" value="{{ search or '' }}">
-                        <input type="hidden" name="category_id" value="{{ category_id or '' }}">
-                        <input type="hidden" name="qty_filter" value="{{ qty_filter or '' }}">
-                        <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Remove this item from the catalog? Past purchases and invoices will keep the name on their lines.')">Delete</button>
-                    </form>
-                </td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+    <div class="items-card-grid">
+        {% for item in items %}
+        <div class="item-card">
+            <div class="item-card-head">
+                <div class="item-card-name">{{ item.ItemName }}</div>
+                <span class="stock-badge {% if (item.Qty or 0) > 0 %}stock-good{% else %}stock-low{% endif %}">Qty {{ item.Qty }}</span>
+            </div>
+            <dl class="item-card-meta">
+                <div><dt>Brand</dt><dd>{{ item.Brand or '—' }}</dd></div>
+                <div><dt>Category</dt><dd>{{ item.CategoryName or 'N/A' }}</dd></div>
+                <div><dt>Supplier</dt><dd>{{ item.SupplierName or '—' }}</dd></div>
+                <div><dt>ID</dt><dd>{{ item.ItemNo or item.ItemID }}</dd></div>
+                <div><dt>Purchase</dt><dd>Rs {{ item.PurchaseRate }}</dd></div>
+                <div><dt>Sale</dt><dd>Rs {{ item.SaleRate }}</dd></div>
+            </dl>
+            <div class="item-card-actions">
+                <a href="{{ url_for('items.edit_item', id=item.ItemID) }}" class="btn btn-sm btn-info">Edit</a>
+                <form method="POST" action="{{ url_for('items.delete_item', id=item.ItemID) }}">
+                    <input type="hidden" name="search" value="{{ search or '' }}">
+                    <input type="hidden" name="category_id" value="{{ category_id or '' }}">
+                    <input type="hidden" name="qty_filter" value="{{ qty_filter or '' }}">
+                    <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Remove this item from the catalog? Past purchases and invoices will keep the name on their lines.')">Delete</button>
+                </form>
+            </div>
+        </div>
+        {% else %}
+        <div class="panel" style="grid-column: 1 / -1;">
+            <p class="text-muted" style="margin:0;">No items match your filters.</p>
+        </div>
+        {% endfor %}
     </div>
     {{ pager(pagination, 'items.list_items', {'search': search, 'category_id': category_id, 'qty_filter': qty_filter}) }}
 </div>
